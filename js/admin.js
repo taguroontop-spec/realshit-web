@@ -465,7 +465,7 @@
     const legacy = member && typeof member.social === "string" ? member.social.trim() : "";
     const lowerLegacy = legacy.toLowerCase();
     $("medit-youtube").value = socials.youtube || (lowerLegacy.includes("youtube.com") || lowerLegacy.includes("youtu.be") ? legacy : "");
-    $("medit-discord").value = socials.discord || (lowerLegacy.includes("discord.gg") || lowerLegacy.includes("discord.com") ? legacy : "");
+    $("medit-tiktok").value = socials.tiktok || (lowerLegacy.includes("tiktok.com") ? legacy : "");
     $("medit-instagram").value = socials.instagram || (lowerLegacy.includes("instagram.com") ? legacy : "");
     $("medit-facebook").value = socials.facebook || (lowerLegacy.includes("facebook.com") || lowerLegacy.includes("fb.com") || lowerLegacy.includes("fb.me") ? legacy : "");
     $("medit-img-url").value = member ? member.image || "" : "";
@@ -514,7 +514,7 @@
     member.bio = $("medit-bio").value.trim();
     member.socials = {
       youtube: $("medit-youtube").value.trim(),
-      discord: $("medit-discord").value.trim(),
+      tiktok: $("medit-tiktok").value.trim(),
       instagram: $("medit-instagram").value.trim(),
       facebook: $("medit-facebook").value.trim()
     };
