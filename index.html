@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REAL$HIT</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <meta name="description" content="Official gothic monochrome member roster and portfolio for REAL$HIT." />
+
+  <!-- Gothic & Editorial Serif/Mono Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;600&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Atmospheric Monochrome Background Layers -->
+  <canvas id="ash-canvas" aria-hidden="true"></canvas>
+  <div id="roster-smoke-stage" class="roster-smoke-stage" aria-hidden="true">
+    <canvas id="roster-smoke-canvas"></canvas>
+  </div>
+  <div id="scroll-clip-stage" class="scroll-clip-stage" aria-hidden="true">
+    <div id="scroll-clip-orb" class="scroll-clip-orb">
+      <video id="scroll-clip-video" class="scroll-clip-video" src="assets/bg-clip.mp4" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+  </div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Interactive ASCII-Art Full-Screen Landing Page -->
+  <div id="enter-gate" class="enter-gate ascii-gate" role="dialog" aria-label="Click to enter REALSHIT">
+    <div id="gate-visits-pill" class="ascii-gate-visits" title="Total visits">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z" />
+        <circle cx="12" cy="12" r="2.6" fill="currentColor" />
+      </svg>
+      <span id="gate-visitor-count">0</span>
+    </div>
+
+    <div class="ascii-gate-est">EST. <span id="gate-year">2024</span> &dagger;</div>
+
+    <canvas id="ascii-canvas" class="ascii-canvas" aria-label="REALSHIT"></canvas>
+
+    <button id="enter-gate-btn" class="ascii-continue" type="button">click to continue</button>
+  </div>
+
+  <div class="site-shell">
+    <!-- Sleek Full-Width Hairline Top Bar (always visible, view-only) -->
+    <header id="top-nav" class="top-nav">
+      <a href="#top" class="nav-brand" aria-label="Back to top">
+        <img src="assets/logo.png" alt="REAL$HIT Logo" />
+        <span class="nav-brand-text">
+          <span id="nav-brand-name">REAL<span class="brand-dollar" aria-label="$">S</span>HIT</span>
+          <sup id="nav-brand-year" class="nav-brand-year">2024</sup>
+        </span>
+      </a>
+
+      <nav id="nav-links" class="nav-links" aria-label="Member categories">
+        <!-- Populated dynamically with † markers -->
+      </nav>
+
+      <div class="nav-right">
+        <!-- Read-only Background Audio Toggle integrated into top bar -->
+        <button id="audio-pill" class="nav-audio-control hidden" type="button" aria-label="Toggle background music">
+          <span class="nav-audio-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <span id="audio-label" class="nav-audio-label">SOUND OFF</span>
+          <span class="nav-audio-meter" aria-hidden="true"><span id="audio-meter-fill"></span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Editorial Asymmetric Monochrome Landing Hero -->
+    <section id="top" class="hero">
+      <div class="hero-content">
+        <div class="hero-kicker-row">
+          <img id="hero-logo" class="hero-logo-inline" src="assets/logo.png" alt="REAL$HIT emblem" />
+          <p id="hero-subtitle" class="hero-kicker">.GG/REAL$HIT</p>
+        </div>
+
+        <h1 id="hero-title" class="hero-title">REAL<span class="brand-dollar" aria-label="$">S</span>HIT</h1>
+
+        <p id="hero-tagline" class="hero-tagline">MGA FEELING MAFIA</p>
+
+        <a href="#roster" class="hero-scroll-link" aria-label="Scroll to roster">
+          <span class="hero-scroll-rule" aria-hidden="true"></span>
+          <span>Scroll to Roster</span>
+        </a>
+      </div>
+
+      <div id="hero-motto" class="hero-motto" aria-hidden="true">WXRLDWIDE ENEMY</div>
+    </section>
+
+    <div class="goth-divider" aria-hidden="true"></div>
+
+    <!-- Long-Scroll Member Roster -->
+    <main id="roster" class="roster-main">
+      <!-- Category sections rendered dynamically from js/data.js + admin overrides -->
+    </main>
+
+    <!-- Editorial Closing Contact Section (Monochrome) -->
+    <section class="closing-section" aria-label="Contact">
+      <div class="closing-divider" aria-hidden="true"></div>
+
+      <div id="contact" class="closing-inner closing-contact reveal">
+        <span class="closing-kicker">CONTACT</span>
+        <h2 class="closing-title">REACH REAL<span class="brand-dollar" aria-label="$">S</span>HIT</h2>
+        <p class="closing-desc">
+          For talks, collabs, and direct contact,<br />
+          step into our official Discord server.
+        </p>
+        <div class="closing-actions">
+          <a class="closing-btn" href="https://discord.gg/Bv5VJYW6Fx" target="_blank" rel="noopener noreferrer">
+            <span>DISCORD SERVER</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Gothic Footer -->
+    <footer class="site-footer">
+      <img class="footer-logo" src="assets/logo.png" alt="REAL$HIT" />
+      <div id="footer-copy" class="footer-copy">&copy; 2024 REAL$HIT ARCHIVE</div>
+    </footer>
+  </div>
+
+  <!-- Background Audio Element (Controlled strictly by Admin; read-only mute/play + volume for visitors) -->
+  <audio id="bg-audio" preload="auto"></audio>
+
+  <!-- Floating Bottom-Right Volume Control -->
+  <div id="floating-volume" class="floating-volume" aria-label="Background music volume">
+    <button id="fv-toggle" class="fv-toggle" type="button" aria-label="Mute or unmute background music">
+      <svg id="fv-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg id="fv-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
+    <input id="fv-slider" class="fv-slider" type="range" min="0" max="100" value="45" aria-label="Volume level" />
+    <span id="fv-pct" class="fv-pct">45%</span>
+  </div>
+
+  <!-- Member Dossier Modal -->
+  <div id="member-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-name" aria-hidden="true">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close member details">&times;</button>
+      <div id="modal-media" class="modal-media"></div>
+      <div class="modal-info">
+        <div id="modal-category" class="modal-category">OG</div>
+        <h2 id="modal-name" class="modal-name">NAME</h2>
+        <div id="modal-alias" class="modal-alias"></div>
+        <div class="modal-rule" aria-hidden="true"></div>
+        <p id="modal-bio" class="modal-bio"></p>
+        <div id="modal-socials" class="modal-socials" style="display: none;"></div>
+        <a id="modal-social" class="modal-social" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">Profile Link</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
